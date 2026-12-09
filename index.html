@@ -4,160 +4,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Tucan Studio : des idées qui prennent leur envol. Découvre nos projets et QuickSearch.">
+<meta name="description" content="Tucan Studio crée des outils numériques originaux et utiles.">
 <title>Tucan Studio — Des idées qui prennent leur envol</title>
 
 <style>
 :root {
-  --bg: #091522;
-  --panel: #112438;
-  --green: #91e6a2;
-  --orange: #ffad68;
-  --white: #f5f8fc;
-  --muted: #aab9c9;
+  --bg:#091522;
+  --panel:#112438;
+  --green:#91e6a2;
+  --orange:#ffad68;
+  --white:#f5f8fc;
+  --muted:#aab9c9;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.6;
 }
-a { color: inherit; text-decoration: none; }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(9,21,34,.94);
-  border-bottom: 1px solid #26394b;
-  padding: 17px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+a{text-decoration:none;color:inherit}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(9,21,34,.96);
+  border-bottom:1px solid #26394b;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-.logo { font-size: 23px; font-weight: 800; }
-.logo span { color: var(--green); }
-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-nav a { color: var(--muted); font-size: 14px; }
-nav a:hover { color: var(--green); }
-.hero {
-  min-height: 580px;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--green)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);font-size:14px}
+nav a:hover{color:var(--green)}
+
+.hero{
+  min-height:590px;
+  padding:100px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+  flex-wrap:wrap;
 }
-.hero-content { max-width: 650px; }
-.tag {
-  color: var(--green);
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
+.hero-content{max-width:650px}
+.tag{
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
-h1 {
-  font-size: clamp(42px, 7vw, 76px);
-  line-height: 1.08;
-  margin: 20px 0;
+h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  margin:20px 0;
 }
-h1 span { color: var(--green); }
-.hero p { color: var(--muted); max-width: 530px; font-size: 18px; }
-.toucan { font-size: 150px; }
-.button {
-  display: inline-block;
-  padding: 14px 24px;
-  background: var(--green);
-  color: #102033;
-  border-radius: 9px;
-  font-weight: bold;
-  margin-top: 25px;
-  transition: .2s;
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:18px;max-width:530px}
+.toucan{font-size:145px}
+
+.button{
+  display:inline-block;
+  padding:14px 25px;
+  background:var(--green);
+  color:#102033;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:25px;
+  transition:.2s;
+  border:0;
+  cursor:pointer;
 }
-.button:hover { background: var(--orange); transform: translateY(-3px); }
-section { padding: 80px 8%; }
-.section-title { font-size: 38px; margin-bottom: 12px; }
-.section-intro { color: var(--muted); margin-bottom: 35px; }
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 22px;
+.button:hover{background:var(--orange);transform:translateY(-3px)}
+
+section{padding:80px 8%}
+.section-title{font-size:38px;margin:12px 0}
+.section-intro{color:var(--muted);margin-bottom:35px}
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
 }
-.project {
-  background: var(--panel);
-  border: 1px solid #263d52;
-  border-radius: 17px;
-  padding: 28px;
+.project{
+  background:var(--panel);
+  border:1px solid #263d52;
+  border-radius:17px;
+  padding:28px;
+  transition:.2s;
 }
-.project-icon { font-size: 35px; }
-.project h3 { margin: 13px 0 8px; }
-.project p { color: var(--muted); }
-.download-section {
-  background: linear-gradient(140deg,#112b36,#13263d);
-  border: 1px solid #294c4b;
-  border-radius: 22px;
-  margin: 30px 6%;
-  padding: 65px 8%;
-  text-align: center;
+.project:hover{transform:translateY(-5px);border-color:var(--green)}
+.project-icon{font-size:38px}
+.project h3{margin:13px 0 8px}
+.project p{color:var(--muted)}
+
+.download-section{
+  background:linear-gradient(140deg,#112b36,#13263d);
+  border:1px solid #294c4b;
+  border-radius:22px;
+  margin:30px 6%;
+  padding:65px 8%;
+  text-align:center;
 }
-.download-section h2 { font-size: clamp(32px,5vw,48px); margin: 15px 0; }
-.download-section > p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: 0 auto;
+.download-icon{font-size:65px}
+.download-section h2{
+  font-size:clamp(32px,5vw,48px);
+  margin:15px 0;
 }
-.download-icon { font-size: 65px; }
-.download-button {
-  display: inline-block;
-  background: var(--green);
-  color: #102033;
-  font-weight: bold;
-  padding: 17px 30px;
-  border-radius: 10px;
-  margin: 25px 0 10px;
+.download-section>p{
+  color:var(--muted);
+  max-width:650px;
+  margin:0 auto;
 }
-.download-button:hover { background: var(--orange); }
-.small-note { font-size: 13px; color: var(--muted); }
-.steps {
-  max-width: 700px;
-  margin: 35px auto 0;
-  text-align: left;
-  display: grid;
-  gap: 15px;
+.download-button{
+  display:inline-block;
+  background:var(--green);
+  color:#102033;
+  font-weight:bold;
+  padding:17px 30px;
+  border-radius:10px;
+  margin:25px 0 10px;
+  transition:.2s;
 }
-.step {
-  background: rgba(9,21,34,.55);
-  border-radius: 12px;
-  padding: 18px;
+.download-button:hover{background:var(--orange);transform:translateY(-3px)}
+.small-note{font-size:13px;color:var(--muted)}
+
+.steps{
+  max-width:700px;
+  margin:35px auto 0;
+  text-align:left;
+  display:grid;
+  gap:15px;
 }
-.step strong { color: var(--green); }
-.about {
-  background: #0d1d2d;
-  text-align: center;
+.step{
+  background:rgba(9,21,34,.55);
+  border-radius:12px;
+  padding:18px;
 }
-.about p {
-  max-width: 700px;
-  margin: 15px auto;
-  color: var(--muted);
+.step strong{color:var(--green)}
+
+.about{background:#0d1d2d;text-align:center}
+.about p{
+  max-width:700px;
+  margin:15px auto;
+  color:var(--muted);
 }
-.contact { text-align: center; }
-footer {
-  border-top: 1px solid #26394b;
-  padding: 25px 8%;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
+
+/* CONTACT */
+.contact{text-align:center}
+.contact>p{color:var(--muted);margin-bottom:25px}
+.contact-form{
+  max-width:600px;
+  margin:30px auto 0;
+  text-align:left;
+  background:var(--panel);
+  border:1px solid #263d52;
+  padding:30px;
+  border-radius:17px;
 }
-@media(max-width:650px) {
-  header { justify-content: center; }
-  nav { justify-content: center; }
-  .hero { text-align: center; justify-content: center; padding-top: 75px; }
-  .toucan { font-size: 100px; }
-  section { padding: 60px 6%; }
-  .download-section { margin: 15px 4%; padding: 45px 6%; }
+.form-group{margin-bottom:18px}
+.form-group label{
+  display:block;
+  margin-bottom:7px;
+  color:var(--green);
+  font-weight:bold;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #38516a;
+  background:#091522;
+  color:white;
+  font:inherit;
+}
+.form-group textarea{min-height:130px;resize:vertical}
+.form-group input:focus,
+.form-group textarea:focus{
+  outline:2px solid var(--green);
+}
+.contact-form button{width:100%}
+.form-note{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+footer{
+  border-top:1px solid #26394b;
+  padding:25px 8%;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* MASCOTTE */
+.tucan-mascot{
+  position:fixed;
+  right:25px;
+  bottom:22px;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:tucan-float 3s ease-in-out infinite;
+}
+.tucan-message{
+  background:white;
+  color:#102033;
+  padding:12px 17px;
+  border-radius:16px;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:8px;
+  box-shadow:0 5px 20px #0005;
+  max-width:230px;
+  text-align:center;
+  position:relative;
+}
+.tucan-message:after{
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  right:25px;
+  border-width:8px 8px 0;
+  border-style:solid;
+  border-color:white transparent transparent;
+}
+.tucan-character{
+  font-size:65px;
+  cursor:pointer;
+  background:#112438;
+  border:2px solid var(--green);
+  border-radius:50%;
+  width:95px;
+  height:95px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 25px #0006;
+  transition:transform .2s;
+}
+.tucan-character:hover{
+  transform:scale(1.12) rotate(-8deg);
+}
+@keyframes tucan-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  .hero{
+    text-align:center;
+    justify-content:center;
+    padding-top:75px;
+  }
+  .toucan{font-size:100px}
+  section{padding:60px 6%}
+  .download-section{margin:15px 4%;padding:45px 6%}
+  .tucan-mascot{right:12px;bottom:12px}
+  .tucan-character{width:75px;height:75px;font-size:50px}
 }
 </style>
 </head>
@@ -175,86 +291,143 @@ footer {
 </header>
 
 <main>
-  <div class="hero">
-    <div class="hero-content">
-      <div class="tag">BIENVENUE CHEZ TUCAN STUDIO</div>
-      <h1>DES IDÉES QUI PRENNENT <span>LEUR ENVOL.</span></h1>
-      <p>Nous imaginons et créons des projets numériques pour rendre le quotidien plus simple, plus pratique et plus créatif.</p>
-      <a class="button" href="#projects">Découvrir nos projets ↓</a>
-    </div>
-    <div class="toucan">🦜</div>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">BIENVENUE CHEZ TUCAN STUDIO</div>
+    <h1>DES IDÉES QUI PRENNENT <span>LEUR ENVOL.</span></h1>
+    <p>Nous imaginons et créons des projets numériques pour rendre le quotidien plus simple, plus pratique et plus créatif.</p>
+    <a class="button" href="#projects">Découvrir nos projets ↓</a>
   </div>
+  <div class="toucan">🦜</div>
+</div>
 
-  <section id="projects">
-    <div class="tag">NOS CRÉATIONS</div>
-    <h2 class="section-title">Nos projets</h2>
-    <p class="section-intro">Des idées transformées en outils concrets.</p>
+<section id="projects">
+  <div class="tag">NOS CRÉATIONS</div>
+  <h2 class="section-title">Nos projets</h2>
+  <p class="section-intro">Des idées transformées en outils concrets.</p>
 
-    <div class="projects">
-      <article class="project">
-        <div class="project-icon">🔎</div>
-        <h3>QuickSearch</h3>
-        <p>Une extension Chrome pour rechercher, découvrir des sites et prendre des notes rapidement.</p>
-        <a href="#quicksearch" class="button">Découvrir →</a>
-      </article>
+  <div class="projects">
+    <article class="project">
+      <div class="project-icon">🔎</div>
+      <h3>QuickSearch</h3>
+      <p>Une extension Chrome pour rechercher, découvrir des sites et prendre des notes rapidement.</p>
+      <a href="#quicksearch" class="button">Découvrir →</a>
+    </article>
 
-      <article class="project">
-        <div class="project-icon">💡</div>
-        <h3>De nouvelles idées</h3>
-        <p>D'autres projets et créations sont en préparation chez Tucan Studio.</p>
-      </article>
+    <article class="project">
+      <div class="project-icon">💡</div>
+      <h3>De nouvelles idées</h3>
+      <p>D'autres projets et créations sont en préparation chez Tucan Studio.</p>
+    </article>
+  </div>
+</section>
+
+<section id="quicksearch" class="download-section">
+  <div class="download-icon">🔎</div>
+  <div class="tag">NOTRE EXTENSION CHROME</div>
+  <h2>Découvre QuickSearch.</h2>
+  <p>Recherche sur tes moteurs préférés, retrouve ton historique, prends des notes et découvre de nouveaux sites directement depuis ton navigateur.</p>
+
+  <a class="download-button" href="./QuickSearch.zip" download>
+    ⬇ Télécharger QuickSearch
+  </a>
+
+  <p class="small-note">Téléchargement gratuit · Installation manuelle sur Chrome</p>
+
+  <div class="steps">
+    <div class="step">
+      <strong>01 — Télécharger</strong>
+      <p>Télécharge le fichier ZIP avec le bouton ci-dessus.</p>
     </div>
-  </section>
-
-  <section id="quicksearch" class="download-section">
-    <div class="download-icon">🔎</div>
-    <div class="tag">NOTRE EXTENSION CHROME</div>
-    <h2>Découvre QuickSearch.</h2>
-    <p>Recherche sur tes moteurs préférés, retrouve ton historique, prends des notes et découvre de nouveaux sites directement depuis ton navigateur.</p>
-
-    <a class="download-button" href="QuickSearch.zip" download>
-      ⬇ Télécharger QuickSearch
-    </a>
-    <p class="small-note">Téléchargement gratuit · Installation manuelle sur Chrome</p>
-
-    <div class="steps">
-      <div class="step">
-        <strong>01 — Télécharger</strong>
-        <p>Télécharge le fichier ZIP avec le bouton ci-dessus.</p>
-      </div>
-      <div class="step">
-        <strong>02 — Décompresser</strong>
-        <p>Fais un clic droit sur le ZIP et choisis « Extraire tout ».</p>
-      </div>
-      <div class="step">
-        <strong>03 — Ouvrir Chrome</strong>
-        <p>Va sur <b>chrome://extensions</b> et active le mode développeur.</p>
-      </div>
-      <div class="step">
-        <strong>04 — Installer</strong>
-        <p>Clique sur « Charger l'extension non empaquetée » et sélectionne le dossier qui contient manifest.json.</p>
-      </div>
+    <div class="step">
+      <strong>02 — Décompresser</strong>
+      <p>Fais un clic droit sur le ZIP et choisis « Extraire tout ».</p>
     </div>
-  </section>
+    <div class="step">
+      <strong>03 — Ouvrir Chrome</strong>
+      <p>Va sur chrome://extensions et active le mode développeur.</p>
+    </div>
+    <div class="step">
+      <strong>04 — Installer</strong>
+      <p>Clique sur « Charger l'extension non empaquetée » et sélectionne le dossier contenant manifest.json.</p>
+    </div>
+  </div>
+</section>
 
-  <section id="about" class="about">
-    <div class="tag">QUI SOMMES-NOUS ?</div>
-    <h2 class="section-title">À propos de Tucan Studio</h2>
-    <p>Tucan Studio est un studio indépendant qui transforme des idées en projets numériques. Notre objectif : créer des outils simples, utiles et agréables à utiliser.</p>
-    <p>Notre symbole ? Le toucan : original, coloré et impossible à oublier ! 🦜</p>
-  </section>
+<section id="about" class="about">
+  <div class="tag">QUI SOMMES-NOUS ?</div>
+  <h2 class="section-title">À propos de Tucan Studio</h2>
+  <p>Tucan Studio est un studio indépendant qui transforme des idées en projets numériques. Notre objectif : créer des outils simples, utiles et agréables à utiliser.</p>
+  <p>Notre symbole ? Le toucan : original, coloré et impossible à oublier ! 🦜</p>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="tag">RESTONS EN CONTACT</div>
-    <h2 class="section-title">Une idée ? Un projet ?</h2>
-    <p>Tu souhaites suivre nos créations ou nous contacter ?</p>
-    <a class="button" href="https://github.com/">Retrouver Tucan Studio sur GitHub</a>
-  </section>
+<section id="contact" class="contact">
+  <div class="tag">RESTONS EN CONTACT</div>
+  <h2 class="section-title">Une idée ? Un projet ?</h2>
+  <p>Une question, une suggestion ou une collaboration ? Écris-nous !</p>
+
+  <form class="contact-form" name="contact" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="contact">
+
+    <div class="form-group">
+      <label for="name">Ton nom</label>
+      <input id="name" name="name" type="text" placeholder="Ton nom" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Ton adresse e-mail</label>
+      <input id="email" name="email" type="email" placeholder="exemple@email.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Ton message</label>
+      <textarea id="message" name="message" placeholder="Écris ton message ici..." required></textarea>
+    </div>
+
+    <button class="button" type="submit">Envoyer mon message ✉️</button>
+    <p class="form-note">Formulaire hébergé par Netlify. Les messages seront accessibles dans ton tableau de bord Netlify après activation.</p>
+  </form>
+</section>
+
 </main>
 
 <footer>
   © 2026 Tucan Studio — Des idées qui prennent leur envol. 🦜
 </footer>
+
+<!-- MASCOTTE TUCAN -->
+<div class="tucan-mascot" id="tucanMascot">
+  <div class="tucan-message" id="tucanMessage">
+    Salut ! 👋 Bienvenue chez Tucan Studio !
+  </div>
+
+  <button class="tucan-character" id="tucanButton"
+    aria-label="Discuter avec la mascotte Tucan" type="button">
+    🦜
+  </button>
+</div>
+
+<script>
+const tucanButton = document.getElementById("tucanButton");
+const tucanMessage = document.getElementById("tucanMessage");
+
+let tucanClicks = 0;
+
+const tucanMessages = [
+  "Tu veux découvrir QuickSearch ? 🔎",
+  "Merci de visiter Tucan Studio ! 💚",
+  "De nouvelles créations arrivent bientôt ! 🚀",
+  "N'oublie pas de télécharger QuickSearch !",
+  "Passe une magnifique journée ! 🦜"
+];
+
+tucanButton.addEventListener("click", function(){
+  tucanMessage.textContent =
+    tucanMessages[tucanClicks % tucanMessages.length];
+  tucanClicks++;
+});
+</script>
 
 </body>
 </html>
